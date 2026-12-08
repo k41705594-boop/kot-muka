@@ -3,526 +3,630 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Кот Мука — авторские торты на заказ в Люблино</title>
+<title>Кот Мука — торты на заказ в Люблино</title>
 <meta name="description" content="Бенто-торты, праздничные, детские и свадебные торты, капкейки и пряники ручной работы. Кондитер Екатерина, Люблино, ул. Верхние Поля 35к1. Заказ онлайн.">
-<meta property="og:title" content="Кот Мука — торты, которые сначала долго рассматривают">
-<meta property="og:description" content="Авторские торты на заказ в Люблино. Бенто от 2 200 ₽.">
+<meta property="og:title" content="Кот Мука — торты на заказ">
+<meta property="og:description" content="Бенто от 2 200 ₽. Торты по вашей идее, самовывоз в Люблино.">
 <meta property="og:image" content="img/bow.webp">
-<meta name="theme-color" content="#E2DDD5">
+<meta name="theme-color" content="#fbf0ee">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--flour:#E2DDD5;--sage:#3B4740;--mint:#B7C4B1;--glaze:#FAF8F4;--rasp:#B93A55;--line:rgba(59,71,64,.18);--soft:rgba(59,71,64,.66);
---serif:"Literata",Georgia,serif;--sans:"Golos Text",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--flour);color:var(--sage);font:400 17px/1.55 var(--sans);overflow-x:hidden}
+:root{--bg:#fbf0ee;--bg2:#f6e4e2;--card:#fffaf8;--wine:#7d1f43;--wine2:#a3305a;--rose:#e9a3b2;--sage:#5c7360;--sage2:#e3ebdf;--ink:#2e1a22;--soft:#8a6f78;--line:rgba(125,31,67,.12);
+--r:26px;--sh:0 10px 30px -12px rgba(125,31,67,.22);--serif:"Playfair Display",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 85% -10%,#f9dfe3 0,transparent 60%),radial-gradient(900px 500px at -10% 30%,#eef2e9 0,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:500 16px/1.5 var(--sans);overflow-x:hidden}
 img{display:block;max-width:100%}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.05}
-h2{font-size:clamp(36px,5.4vw,68px)}
-.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:34em}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),background .25s}
-.btn:active{transform:scale(.97)}
-.btn-main{background:var(--rasp);color:#fff}
-.btn-main:hover{background:#a3304a}
-.btn-ghost{border:1px solid var(--sage)}
-.btn-ghost:hover{background:var(--sage);color:var(--flour)}
-.sec{padding:clamp(80px,11vw,150px) 0}
-.num{font-family:var(--serif);font-size:15px;color:var(--soft)}
-
-/* loader */
-#loader{position:fixed;inset:0;background:var(--flour);z-index:100;display:grid;place-items:center;transition:opacity .5s .2s,visibility .5s .2s}
-#loader img{width:120px;opacity:0;transform:scale(.92);animation:pop .8s var(--ease) forwards}
-body.ready #loader{opacity:0;visibility:hidden}
-@keyframes pop{to{opacity:1;transform:none}}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.serif{font-family:var(--serif)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
 /* header */
-header{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,box-shadow .3s}
-header.solid{background:rgba(226,221,213,.92);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);box-shadow:0 1px 0 var(--line)}
-.hd{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:44px}
-.brand b{font-family:var(--serif);font-weight:500;font-size:22px}
-nav.top{display:flex;gap:30px;font-size:15px}
-nav.top a{text-decoration:none;position:relative}
-nav.top a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
-nav.top a:hover::after{transform:scaleX(1)}
-.cartbtn{position:relative;display:flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid var(--sage);border-radius:999px;font-size:15px;background:var(--flour)}
-.cartbtn .cnt{min-width:22px;height:22px;border-radius:11px;background:var(--rasp);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
-.cartbtn .ears{position:absolute;left:50%;top:0;width:46px;margin-left:-23px;transform:translateY(4px);opacity:0;z-index:-1;transition:transform .45s var(--ease),opacity .2s}
-.cartbtn.peek .ears{transform:translateY(-17px);opacity:1}
+header{position:sticky;top:0;z-index:40;background:rgba(251,240,238,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hd{display:flex;align-items:center;gap:12px;height:80px}
+.rb{width:52px;height:52px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none;position:relative;transition:transform .2s}
+.rb:active{transform:scale(.94)}
+.rb.dark{background:var(--wine);color:#fff;border-color:var(--wine)}
+.rb .bd{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;border-radius:11px;background:var(--rose);color:var(--wine);font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px;border:2px solid var(--bg);transform:scale(0);transition:transform .3s var(--ease)}
+.rb .bd.on{transform:scale(1)}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo img{width:54px;height:54px;object-fit:contain}
+.logo b{font-family:var(--serif);font-size:24px;color:var(--wine);white-space:nowrap}
+.search{flex:1;max-width:420px;position:relative}
+.search input{width:100%;height:52px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 18px 0 48px;outline:none;transition:border .2s,box-shadow .2s}
+.search input:focus{border-color:var(--wine2);box-shadow:0 0 0 4px rgba(163,48,90,.12)}
+.search .ic{position:absolute;left:16px;top:15px;color:var(--soft)}
+.cta{height:52px;padding:0 22px;border-radius:18px;background:var(--wine);color:#fff;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ears{position:absolute;left:50%;top:-2px;width:40px;margin-left:-20px;transform:translateY(8px);opacity:0;transition:transform .45s var(--ease),opacity .2s;z-index:-1}
+.peek .ears{transform:translateY(-14px);opacity:1}
 
-/* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:end;padding-top:72px;position:relative}
-.hero-txt{padding:0 0 clamp(48px,8vh,96px) max(24px,calc((100vw - 1240px)/2 + 24px))}
-.hero h1{font-size:clamp(42px,5.4vw,90px);max-width:9.5em;padding-right:32px;margin:18px 0 28px}
-.hero h1 em{font-style:normal;color:var(--rasp)}
-.kicker{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft)}
-.kicker .st{color:var(--rasp);letter-spacing:2px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero-pic{height:calc(100svh - 72px);position:relative;overflow:hidden;border-radius:0 0 0 4px}
-.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.06);animation:settle 1.6s var(--ease) .3s forwards}
-@keyframes settle{to{transform:none}}
-.tag{position:absolute;left:24px;bottom:24px;background:var(--glaze);padding:12px 16px;border-radius:4px;font-size:13px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.12);transform:rotate(-2deg)}
-.tag b{display:block;font-family:var(--serif);font-weight:500;font-size:16px}
+/* blocks */
+.strip{margin:10px 0 18px;padding:14px 20px;border-radius:20px;background:linear-gradient(90deg,#f9dde3,#e7eee2);border:1px solid var(--line);display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.hero{position:relative;overflow:hidden;border-radius:34px;padding:34px;min-height:300px;color:#fff;background:linear-gradient(120deg,#6d173a 0%,#8f2a51 45%,#c2577a 100%);box-shadow:0 30px 60px -30px rgba(125,31,67,.7);display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-120px;top:-160px;background:radial-gradient(circle,rgba(255,255,255,.25),transparent 65%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);transform:translateX(-100%);animation:shine 6s ease-in-out 1.2s infinite}
+@keyframes shine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.hero .lg{width:96px;height:96px;border-radius:28px;background:#fff8f3;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2);margin-bottom:18px}
+.hero .lg img{width:78px}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin-bottom:10px}
+.hero p{opacity:.88;font-size:17px;max-width:30em}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pill{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.hero-pics{position:relative;height:280px}
+.hero-pics img{position:absolute;border-radius:24px;object-fit:cover;box-shadow:0 20px 40px -10px rgba(0,0,0,.45);border:4px solid rgba(255,255,255,.9);transition:transform .6s var(--ease)}
+.hero-pics img:nth-child(1){width:46%;height:92%;left:6%;top:4%;transform:rotate(-6deg)}
+.hero-pics img:nth-child(2){width:46%;height:92%;right:4%;top:0;transform:rotate(5deg)}
+.hero-pics img:nth-child(3){width:34%;height:58%;left:34%;bottom:-6%;transform:rotate(-1deg);z-index:2}
+.hero:hover .hero-pics img:nth-child(1){transform:rotate(-9deg) translateX(-8px)}
+.hero:hover .hero-pics img:nth-child(2){transform:rotate(8deg) translateX(8px)}
 
-/* marquee of fillings */
-.ribbon{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;font-family:var(--serif);font-size:22px}
-.ribbon div{display:inline-block;animation:run 38s linear infinite}
-.ribbon span{margin:0 26px}.ribbon i{font-style:normal;color:var(--rasp)}
-@keyframes run{to{transform:translateX(-50%)}}
+.h2{font-family:var(--serif);font-size:clamp(28px,3.4vw,40px);color:var(--wine);line-height:1.1}
+.sec{margin-top:56px}
+.sec-hd{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 
-/* catalog */
-.cat-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;transition:.2s}
-.chip.on{background:var(--sage);color:var(--flour);border-color:var(--sage)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px}
-.card{display:flex;flex-direction:column}
-.card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--glaze);border-radius:3px;position:relative}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.card:hover .ph img{transform:scale(1.045)}
-.card .lbl{position:absolute;top:12px;left:12px;background:var(--glaze);font-size:12px;padding:4px 10px;border-radius:999px}
-.card h3{font-size:22px;margin:16px 0 6px}
-.card p{font-size:14px;color:var(--soft);flex:1}
-.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
-.price{font-family:var(--serif);font-size:20px;color:var(--rasp)}
-.price small{font-family:var(--sans);font-size:13px;color:var(--soft)}
-.add{width:44px;height:44px;border-radius:50%;border:1px solid var(--sage);font-size:22px;line-height:1;display:grid;place-items:center;transition:.25s var(--ease);flex:none}
-.add:hover{background:var(--sage);color:var(--flour)}
-.add.ok{background:var(--rasp);border-color:var(--rasp);color:#fff;transform:rotate(360deg)}
+/* categories */
+.cats{display:flex;gap:12px;overflow-x:auto;padding:22px 2px 8px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;width:128px;padding:16px 10px 14px;border-radius:24px;background:var(--card);border:1px solid var(--line);text-align:center;scroll-snap-align:start;transition:transform .25s var(--ease),background .25s,color .25s}
+.cat:hover{transform:translateY(-3px)}
+.cat .ci{width:62px;height:62px;border-radius:50%;margin:0 auto 10px;overflow:hidden;background:#fff;display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(125,31,67,.35)}
+.cat .ci img{width:100%;height:100%;object-fit:cover}
+.cat b{display:block;font-size:15px;line-height:1.2}
+.cat small{display:inline-block;margin-top:8px;min-width:30px;padding:2px 8px;border-radius:999px;background:var(--bg2);font-weight:700;font-size:12px}
+.cat.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.cat.on small{background:rgba(255,255,255,.2)}
+.cat.on .ci{color:var(--wine)}
 
-/* slice */
-.slice-sec{background:var(--sage);color:var(--flour)}
-.slice-sec .lead{color:rgba(226,221,213,.72)}
-.slice-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.fills{display:flex;flex-direction:column;margin-top:40px;border-top:1px solid rgba(226,221,213,.2)}
-.fill{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:20px 0;border-bottom:1px solid rgba(226,221,213,.2);font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);transition:padding .3s var(--ease),color .3s;color:rgba(226,221,213,.55)}
-.fill:hover{color:var(--flour)}
-.fill.on{color:var(--flour);padding-left:14px}
-.fill .dot{width:12px;height:12px;border-radius:50%;background:var(--rasp);opacity:0;transition:.3s}
-.fill.on .dot{opacity:1}
-.fill-desc{min-height:80px;margin-top:26px;color:rgba(226,221,213,.8);max-width:30em;transition:opacity .3s}
-.cake{width:100%;max-width:520px;margin:0 auto;display:block;overflow:visible}
-.cake rect,.cake path,.cake circle{transition:fill .7s var(--ease),transform .7s var(--ease)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0 22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px;display:flex;gap:6px;align-items:center}
+.chip{height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:.2s}
+.chip.on{background:var(--wine);color:#fff}
+.price-f input{width:96px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;text-align:center;outline:none}
+.price-f span{font-weight:800;font-size:12px;color:var(--wine);padding:0 8px;letter-spacing:.04em}
+.count{margin-left:auto;color:var(--soft);font-weight:700}
+.view .chip{width:44px;padding:0;justify-content:center}
+
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s;animation:in .5s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -16px rgba(125,31,67,.35)}
+.ph{position:relative;aspect-ratio:1;overflow:hidden;cursor:pointer;background:#f4e7e4}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.card:hover .ph img{transform:scale(1.06)}
+.badge{position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em;background:#fff;color:var(--wine)}
+.badge.hit{background:linear-gradient(135deg,#c2577a,#7d1f43);color:#fff;box-shadow:0 6px 14px -4px rgba(125,31,67,.5)}
+.badge.new{background:var(--sage);color:#fff}
+.heart{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--wine);transition:transform .3s var(--ease)}
+.heart:active{transform:scale(.85)}
+.heart.on svg{fill:var(--wine)}
+.heart.pop{animation:pop .45s var(--ease)}
+@keyframes pop{50%{transform:scale(1.3)}}
+.cb{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.buy{height:50px;border-radius:16px;background:var(--wine);color:#fff;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);transition:background .2s,transform .15s;order:-1}
+.buy:hover{background:var(--wine2)}
+.buy:active{transform:scale(.97)}
+.stepper{height:50px;border-radius:16px;background:var(--bg2);display:flex;align-items:center;justify-content:space-between;padding:0 6px;order:-1;font-weight:800}
+.stepper button{width:38px;height:38px;border-radius:12px;background:#fff;font-size:20px;color:var(--wine)}
+.card h3{font-size:16px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.pr{font-family:var(--serif);font-weight:800;font-size:22px;color:var(--wine)}
+.pr small{font-family:var(--sans);font-size:13px;color:var(--soft);font-weight:600}
+.grid.list{grid-template-columns:1fr 1fr}
+.grid.list .card{flex-direction:row}
+.grid.list .ph{width:42%;aspect-ratio:auto;flex:none}
+.grid.list .cb{justify-content:center}
+.empty-s{grid-column:1/-1;text-align:center;padding:50px;color:var(--soft)}
+.empty-s img{width:90px;margin:0 auto 12px;opacity:.7}
+
+/* feature cards */
+.duo{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.fcard{border-radius:34px;padding:34px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);position:relative;overflow:hidden}
+.fcard.green{background:linear-gradient(160deg,#4d6552,#344638);color:#fff}
+.fcard .lead{opacity:.8;margin:8px 0 20px}
+.fills{display:flex;gap:8px;flex-wrap:wrap}
+.fill{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:14px;transition:.25s}
+.fill.on{background:#fff;color:#344638}
+.slice-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:10px}
+.fill-desc{font-size:15px;opacity:.9;min-height:96px}
+.cake{width:100%;overflow:visible}
+.cake rect,.cake circle{transition:fill .7s var(--ease)}
 .cake .lay{transform-box:fill-box;transform-origin:center}
 .cake.bump .lay{animation:bump .6s var(--ease)}
 .cake.bump .lay:nth-child(2){animation-delay:.05s}.cake.bump .lay:nth-child(3){animation-delay:.1s}.cake.bump .lay:nth-child(4){animation-delay:.15s}.cake.bump .lay:nth-child(5){animation-delay:.2s}.cake.bump .lay:nth-child(6){animation-delay:.25s}
-@keyframes bump{40%{transform:scaleX(1.025)}}
-
-/* bento */
-.bento-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.box{position:relative;aspect-ratio:1;max-width:480px;width:100%;margin:0 auto}
-.box .lid{position:absolute;inset:0;background:linear-gradient(145deg,#f7f4ee,#ebe5db);border-radius:22px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),inset 0 0 0 14px rgba(255,255,255,.5),0 40px 70px -35px rgba(59,71,64,.55)}
-.box .lid::after{content:"Кот Мука";position:absolute;right:22px;bottom:16px;font-family:var(--serif);font-size:13px;color:var(--soft);letter-spacing:.04em}
-.bcake{position:absolute;inset:14%;border-radius:50%;box-shadow:0 18px 30px -12px rgba(59,71,64,.45);transition:background .5s}
-.bcake::before{content:"";position:absolute;inset:-3%;border-radius:50%;background:radial-gradient(circle,transparent 60%,#fff 61%,#fff 66%,transparent 67%) ,repeating-conic-gradient(#fff 0 6deg,#f6f2ec 6deg 12deg);-webkit-mask:radial-gradient(circle,transparent 64%,#000 65%);mask:radial-gradient(circle,transparent 64%,#000 65%)}
-.btext{position:absolute;inset:24%;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:clamp(18px,3.4vw,34px);line-height:1.15;overflow-wrap:break-word;text-wrap:balance;transition:color .3s}
-.bento-form label{display:block;font-size:14px;color:var(--soft);margin:22px 0 8px}
-.field{width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:10px;background:var(--glaze);outline:none;transition:border .2s}
-.field:focus{border-color:var(--sage)}
-.swatches{display:flex;gap:10px}
-.sw{width:40px;height:40px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:.2s}
-.sw.on{border-color:var(--sage);transform:scale(1.1)}
-
-/* works */
-.works{columns:3 300px;column-gap:20px;margin-top:50px}
-.works button{display:block;width:100%;margin-bottom:20px;break-inside:avoid;overflow:hidden;border-radius:3px}
-.works img{width:100%;transition:transform .8s var(--ease)}
-.works button:hover img{transform:scale(1.04)}
-#lb{position:fixed;inset:0;background:rgba(30,36,32,.92);z-index:90;display:none;place-items:center;padding:20px}
-#lb.on{display:grid}
-#lb img{max-height:88vh;max-width:92vw;border-radius:3px}
-#lb button{position:absolute;top:16px;right:20px;color:#fff;font-size:34px}
+@keyframes bump{40%{transform:scaleX(1.03)}}
+.bento-wrap{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center}
+.bcake{width:160px;height:160px;border-radius:50%;position:relative;box-shadow:0 18px 30px -12px rgba(125,31,67,.45),inset 0 0 0 8px rgba(255,255,255,.75),inset 0 0 0 11px rgba(0,0,0,.04);display:grid;place-items:center;padding:28px;text-align:center;transition:background .4s}
+.bcake span{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.1;overflow-wrap:break-word;text-wrap:balance;max-width:100%}
+.field{width:100%;height:50px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:#fff;outline:none;transition:border .2s,box-shadow .2s}
+textarea.field{height:auto;padding:12px 16px;resize:vertical}
+.field:focus{border-color:var(--wine2);box-shadow:0 0 0 4px rgba(163,48,90,.12)}
+.sws{display:flex;gap:8px;margin:12px 0 16px}
+.sw{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);transition:transform .2s}
+.sw.on{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--wine);transform:scale(1.05)}
+.btn{height:52px;padding:0 24px;border-radius:18px;background:var(--wine);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,transform .15s}
+.btn:hover{background:var(--wine2)}.btn:active{transform:scale(.97)}
+.btn.light{background:#fff;color:var(--wine);border:1px solid var(--line)}
 
 /* reviews */
-.rev-top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:30px}
-.score{font-family:var(--serif);font-size:96px;line-height:1}
-.score small{font-size:18px;font-family:var(--sans);color:var(--soft);display:block;margin-top:8px}
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
-.rev{background:var(--glaze);padding:30px;border-radius:4px;display:flex;flex-direction:column}
-.rev q{font-family:var(--serif);font-size:20px;line-height:1.4;quotes:"«" "»";flex:1}
-.rev .who{margin-top:22px;font-size:14px;color:var(--soft)}
-.rev .st{color:var(--rasp);letter-spacing:2px}
+.revs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.revs::-webkit-scrollbar{display:none}
+.rev{flex:none;width:min(360px,84vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--sh)}
+.rev .st{color:#e2a33b;letter-spacing:2px}
+.rev p{margin:10px 0 14px;font-size:15px}
+.rev b{font-size:14px}.rev small{color:var(--soft);display:block}
+.ya{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 18px 10px 10px}
+.ya b{font-family:var(--serif);font-size:34px;color:var(--wine);background:var(--bg2);border-radius:16px;padding:2px 14px}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px;counter-reset:s}
-.step{border-top:1px solid var(--sage);padding-top:22px}
-.step b{font-family:var(--serif);font-weight:400;font-size:56px;color:var(--rasp);display:block;line-height:1}
-.step h3{font-size:26px;margin:18px 0 10px}
-.step p{color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px}
+.step i{font-style:normal;width:44px;height:44px;border-radius:14px;background:var(--wine);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
+.step h3{font-size:18px;margin-bottom:6px}.step p{color:var(--soft);font-size:15px}
 
-/* visit */
-.visit{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:stretch}
-.visit iframe{width:100%;height:100%;min-height:380px;border:0;border-radius:4px;filter:saturate(.75)}
-.contacts{display:flex;flex-direction:column;gap:20px;margin-top:34px;font-size:19px}
-.contacts span{display:block;font-size:13px;color:var(--soft)}
-footer{border-top:1px solid var(--line);padding:40px 0 120px;font-size:14px;color:var(--soft)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}
+.visit iframe{width:100%;height:100%;min-height:340px;border:0;border-radius:34px}
+.ct{display:flex;flex-direction:column;gap:14px;margin:18px 0 22px}
+.ct div{display:flex;gap:12px;align-items:center;font-weight:700}
+.ct .ic{color:var(--wine);flex:none}
 
-/* drawer */
-#veil{position:fixed;inset:0;background:rgba(30,36,32,.4);z-index:60;opacity:0;visibility:hidden;transition:.35s}
-#drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--flour);z-index:61;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
-body.cart-open #veil{opacity:1;visibility:visible}
-body.cart-open #drawer{transform:none}
-.dr-hd{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
-.dr-hd h3{font-size:28px}
-.dr-x{font-size:30px;line-height:1}
-.dr-body{flex:1;overflow:auto;padding:8px 24px 24px}
-.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
-.item img{width:64px;height:80px;object-fit:cover;border-radius:3px}
-.item h4{font-weight:500;font-size:15px}
-.item small{color:var(--soft);font-size:13px;display:block}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:28px;height:28px;border:1px solid var(--line);border-radius:50%}
-.empty{text-align:center;padding:60px 10px;color:var(--soft)}
-.empty img{width:90px;margin:0 auto 18px;opacity:.7}
-.dr-form label{display:block;font-size:13px;color:var(--soft);margin:16px 0 6px}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{flex:1;padding:12px;font-size:14px}
-.seg button.on{background:var(--sage);color:var(--flour)}
-.dr-ft{padding:18px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--glaze)}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
-.total b{font-family:var(--serif);font-weight:400;font-size:28px}
-.dr-ft .btn{width:100%;justify-content:center}
-.note{font-size:12px;color:var(--soft);margin-top:10px;text-align:center}
-.done{text-align:center;padding:50px 10px}
-.done img{width:110px;margin:0 auto 20px}
+footer{margin-top:70px;background:var(--wine);color:#fbe9ee;padding:44px 0 120px;border-radius:40px 40px 0 0}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+footer h4{font-size:13px;letter-spacing:.08em;opacity:.65;margin-bottom:12px}
+footer a,footer p{display:block;margin-bottom:8px;font-weight:600}
+.flogo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.flogo span{width:60px;height:60px;border-radius:18px;background:#fff8f3;display:grid;place-items:center}
+.flogo img{width:50px}
+.flogo b{font-family:var(--serif);font-size:26px}
+.copy{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-/* toast + mobile bar */
-#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--sage);color:var(--flour);padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.35s var(--ease);z-index:70;pointer-events:none;white-space:nowrap}
+/* floating */
+.fab{position:fixed;right:20px;bottom:24px;z-index:45;width:62px;height:62px;border-radius:50%;background:#25a35a;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(37,163,90,.6)}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25a35a;animation:ring 2.4s ease-out infinite}
+@keyframes ring{to{transform:scale(1.5);opacity:0}}
+.up{position:fixed;left:20px;bottom:24px;z-index:45;width:56px;height:56px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;box-shadow:var(--sh);transform:scale(0);transition:transform .3s var(--ease)}
+.up.on{transform:scale(1)}
+
+/* drawers & modal */
+.veil{position:fixed;inset:0;background:rgba(46,26,34,.45);z-index:60;opacity:0;visibility:hidden;transition:.3s}
+.veil.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:61;transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.right{right:0;transform:translateX(100%)}
+.drawer.left{left:0;transform:translateX(-100%)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px}
+.dh h3{font-family:var(--serif);font-size:28px;color:var(--wine)}
+.db{flex:1;overflow:auto;padding:0 20px 20px}
+.df{padding:16px 20px calc(16px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:10px;margin-bottom:10px;border:1px solid var(--line)}
+.item img{width:70px;height:70px;border-radius:14px;object-fit:cover}
+.item h4{font-size:14px;line-height:1.3}.item small{color:var(--soft);font-size:12px;display:block}
+.item .pr{font-size:16px}
+.mini{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800}
+.mini button{width:30px;height:30px;border-radius:10px;background:var(--bg2);color:var(--wine)}
+.lbl{display:block;font-size:13px;font-weight:700;color:var(--soft);margin:14px 0 6px}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px}
+.seg button{flex:1;height:42px;border-radius:12px;font-weight:700;font-size:14px}
+.seg button.on{background:var(--wine);color:#fff}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-weight:700}
+.tot .pr{font-size:28px}
+.note{font-size:12px;color:var(--soft);text-align:center;margin-top:8px}
+.empty{text-align:center;padding:50px 10px;color:var(--soft)}
+.empty img{width:110px;margin:0 auto 14px}
+.menu a{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:var(--card);border-radius:18px;margin-bottom:8px;font-weight:700;border:1px solid var(--line)}
+.menu small{color:var(--soft)}
+
+.modal{position:fixed;left:50%;top:50%;width:min(880px,94vw);max-height:92vh;overflow:auto;background:var(--bg);border-radius:34px;z-index:62;transform:translate(-50%,-46%) scale(.96);opacity:0;visibility:hidden;transition:.35s var(--ease);display:grid;grid-template-columns:1fr 1fr}
+.modal.on{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+.modal .mi{position:relative;background:#f4e7e4}
+.modal .mi img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.modal .mc{padding:30px;display:flex;flex-direction:column;gap:6px}
+.modal h3{font-family:var(--serif);font-size:30px;line-height:1.1;color:var(--wine)}
+.modal .x{position:absolute;top:14px;right:14px;z-index:2}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px}
+.opt.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+
+#toast{position:fixed;left:50%;top:92px;transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;font-size:14px;opacity:0;transition:.35s var(--ease);z-index:80;pointer-events:none;display:flex;gap:10px;align-items:center;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-.mbar{display:none}
+#toast img{width:28px}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+/* fly to cart */
+.fly{position:fixed;z-index:90;border-radius:50%;object-fit:cover;pointer-events:none;transition:transform .7s cubic-bezier(.5,-.3,.7,1),opacity .7s;box-shadow:0 10px 20px rgba(0,0,0,.2)}
 
-@media (max-width:980px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .slice-grid,.bento-grid,.visit{grid-template-columns:1fr;gap:40px}
- .revs,.steps{grid-template-columns:1fr}
- nav.top{display:none}
+@media (max-width:1000px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .duo,.visit{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr}
+ .hero-pics{height:220px}
+ .search{display:none}
 }
-@media (max-width:760px){
- body{font-size:16px}
- .wrap{padding:0 16px}
- header{background:rgba(226,221,213,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
- .hd{height:62px}
- .brand img{width:38px}.brand b{font-size:20px}
- .cartbtn .lbl2{display:none}
- .hero{grid-template-columns:1fr;min-height:auto;padding-top:62px}
- .hero-pic{order:-1;height:56svh;border-radius:0}
- .hero-txt{padding:30px 16px 50px}
- .hero h1{margin:14px 0 18px}
- .tag{left:16px;bottom:16px}
- .grid{gap:28px 12px}
- .card h3{font-size:18px}.card p{font-size:13px}
- .price{font-size:17px}
- .add{width:40px;height:40px}
- .slice-grid{display:flex;flex-direction:column;gap:0}
- .slice-grid>div{display:contents}
- .slice-grid .num{order:1}.slice-grid h2{order:2}.slice-grid .cake{order:3;max-width:340px;margin:28px auto 0}.fills{order:4;margin-top:10px;width:100%;align-self:stretch}.btext{font-size:24px}.fill-desc{order:5;min-height:110px}
- .fill{padding:15px 0}
- .rev q{font-size:18px}
- .score{font-size:72px}
- .works{columns:2;column-gap:10px}.works button{margin-bottom:10px}
- .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(226,221,213,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
- .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:999px;border:1px solid var(--sage);font-size:14px;text-decoration:none}
- .mbar .go{background:var(--rasp);color:#fff;border-color:var(--rasp)}
- #toast{bottom:84px}
+@media (max-width:700px){
+ .wrap{padding:0 14px}
+ .hd{height:70px;gap:8px}
+ .rb{width:46px;height:46px;border-radius:15px}
+ .logo img{width:46px;height:46px}.logo b{font-size:20px}
+ .cta{display:none}
+ .strip{font-size:13px;padding:12px 14px}
+ .hero{padding:24px;border-radius:28px}
+ .hero .lg{width:72px;height:72px;border-radius:22px}.hero .lg img{width:58px}
+ .hero p{font-size:15px}
+ .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+ .pill{flex:none}
+ .hero-pics{height:200px;margin:6px -6px -10px}
+ .cat{width:108px;padding:14px 8px}
+ .cat .ci{width:54px;height:54px}.cat b{font-size:14px}
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .card{border-radius:22px}
+ .cb{padding:10px 10px 14px}
+ .buy,.stepper{height:46px;border-radius:14px;font-size:14px}
+ .card h3{font-size:14px}.pr{font-size:19px}
+ .heart{width:40px;height:40px;top:8px;right:8px}
+ .badge{top:10px;left:10px;font-size:11px;padding:5px 10px}
+ .grid.list{grid-template-columns:1fr}
+ .tools{gap:8px}
+ .price-f{width:100%}.price-f input{flex:1;width:auto}
+ .sorts{width:100%;overflow-x:auto;scrollbar-width:none}
+ .count{margin-left:0}
+ .fcard{padding:24px;border-radius:28px}
+ .slice-row{grid-template-columns:1fr}
+ .slice-row svg{order:-1;max-width:300px;margin:0 auto}
+ .bento-wrap{grid-template-columns:1fr;justify-items:center}
+ .bcake{width:180px;height:180px}
+ .steps{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr}
+ .modal{grid-template-columns:1fr;top:auto;bottom:0;left:0;width:100%;max-height:92vh;border-radius:30px 30px 0 0;transform:translateY(100%)}
+ .modal.on{transform:none}
+ .modal .mi img{min-height:0;aspect-ratio:1}
+ .modal .mc{padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+ .fab{right:14px;bottom:16px;width:58px;height:58px}
+ .up{left:14px;bottom:16px;width:52px;height:52px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="loader"><img src="img/logo.png" alt=""></div>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="18" cy="20.5" r="1.2"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7.1 4c2 0 3.4 1.1 4.9 2.9C13.5 5.1 14.9 4 16.9 4c3.5 0 5.7 3.4 4.4 6.8C19.5 15.4 12 20 12 20Z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+ <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21c4 0 7-2.7 7-6.6 0-4.4-4-6.4-4.6-10.4-2.4 1.5-4 4-3.9 6.4C9 9.6 8.4 8 8.5 6.6 6 8.5 5 11.2 5 14.4 5 18.3 8 21 12 21Z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z" /><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1-1.1 1.8.8c-.2 1.1-1.1 1.7-2.1 1.6C11 15 8.6 12.6 8.2 9.9c-.1-1 .5-1.9 1.6-2.1l.8 1.8Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
 
-<header id="hd">
+<header>
  <div class="wrap hd">
-  <a class="brand" href="#top"><img src="img/logo.png" alt="Кот Мука"><b>Кот Мука</b></a>
-  <nav class="top"><a href="#catalog">Каталог</a><a href="#slice">Начинки</a><a href="#bento">Бенто с надписью</a><a href="#works">Работы</a><a href="#visit">Самовывоз</a></nav>
-  <button class="cartbtn" id="cartBtn" aria-label="Корзина">
-   <svg class="ears" viewBox="0 0 46 20"><path d="M6 20 9 3l9 10h10l9-10 3 17Z" fill="#3B4740"/><path d="M11 16l1-7 4 5m19 2-1-7-4 5" fill="none" stroke="#B93A55" stroke-width="1.6" stroke-linecap="round"/></svg>
-   <span class="lbl2">Корзина</span><span class="cnt" id="cnt">0</span>
-  </button>
+  <button class="rb" id="menuBtn" aria-label="Меню"><svg class="ic"><use href="#i-menu"/></svg></button>
+  <a class="logo" href="#top"><img src="img/logo.png" alt=""><b>Кот Мука</b></a>
+  <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Поиск: бенто, капкейки, свадебный…"></label>
+  <button class="rb" id="favBtn" aria-label="Избранное"><svg class="ic"><use href="#i-heart"/></svg><span class="bd" id="favN">0</span></button>
+  <button class="rb dark" id="cartBtn" aria-label="Корзина"><svg class="ears" viewBox="0 0 40 18"><path d="M4 18 7 2l8 9h10l8-9 3 16Z" fill="#5c7360"/></svg><svg class="ic"><use href="#i-cart"/></svg><span class="bd" id="cartN">0</span></button>
+  <a class="cta" href="https://wa.me/79169339242" target="_blank" rel="noopener">Написать Кате</a>
  </div>
 </header>
 
-<main id="top">
-<section class="hero">
- <div class="hero-txt">
-  <div class="kicker"><span class="st">★★★★★</span> 4,5 на Яндекс Картах · Люблино</div>
-  <h1>Торты, которые сначала <em>долго рассматривают</em></h1>
-  <p class="lead">Домашняя кондитерская Екатерины. Бенто, праздничные, детские и свадебные торты, капкейки и пряники, все по вашей идее и вручную.</p>
-  <div class="hero-actions">
-   <a class="btn btn-main" href="#catalog">Выбрать торт</a>
-   <a class="btn btn-ghost" href="#slice">Попробовать начинки</a>
+<main class="wrap" id="top">
+ <div class="strip"><svg class="ic" style="color:var(--wine)"><use href="#i-clock"/></svg>Торты по вашей идее · самовывоз в Люблино · без предоплаты на сайте</div>
+
+ <section class="hero">
+  <div style="position:relative;z-index:1">
+   <div class="lg"><img src="img/logo.png" alt="Кот Мука"></div>
+   <h1>Кот Мука</h1>
+   <p>Бенто-торты · Праздничные и детские · Свадебные · Капкейки · Пряники с росписью</p>
+   <div class="pills">
+    <span class="pill"><svg class="ic"><use href="#i-spark"/></svg>Бенто от 2 200 ₽</span>
+    <span class="pill">★ 4,5 на Яндекс Картах</span>
+    <span class="pill"><svg class="ic"><use href="#i-pin"/></svg>Люблино</span>
+   </div>
   </div>
- </div>
- <div class="hero-pic">
-  <img src="img/bow.webp" alt="Белый торт в виде банта">
-  <div class="tag"><b>Торт «Бант»</b>шёлковая глазурь, ручная лепка</div>
- </div>
-</section>
+  <div class="hero-pics"><img src="img/raspberry.webp" alt=""><img src="img/bunny.webp" alt=""><img src="img/bento-joke.webp" alt=""></div>
+ </section>
 
-<div class="ribbon" aria-hidden="true"><div id="rib"></div></div>
+ <div class="cats" id="cats"></div>
 
-<section class="sec" id="catalog">
- <div class="wrap">
-  <div class="cat-head reveal">
-   <div><span class="num">01 · Витрина</span><h2 style="margin-top:14px">Что можно заказать</h2></div>
-   <div class="chips" id="chips"></div>
-  </div>
-  <div class="grid" id="grid"></div>
+ <div class="tools">
+  <div class="box price-f"><span>ЦЕНА:</span><input id="pMin" inputmode="numeric" placeholder="от 450"><span style="padding:0">—</span><input id="pMax" inputmode="numeric" placeholder="до 9 600"></div>
+  <div class="box sorts" id="sorts"></div>
+  <span class="count" id="count"></span>
+  <div class="box view"><button class="chip on" data-v="grid" aria-label="Плиткой"><svg class="ic"><use href="#i-grid"/></svg></button><button class="chip" data-v="list" aria-label="Списком"><svg class="ic"><use href="#i-list"/></svg></button></div>
  </div>
-</section>
 
-<section class="sec slice-sec" id="slice">
- <div class="wrap slice-grid">
-  <div>
-   <span class="num" style="color:rgba(226,221,213,.6)">02 · В разрезе</span>
-   <h2 style="margin-top:14px">Выберите начинку и посмотрите на разрез</h2>
+ <div class="grid" id="grid"></div>
+
+ <section class="sec duo" id="fun">
+  <div class="fcard green">
+   <h2 class="h2" style="color:#fff">Загляните внутрь</h2>
+   <p class="lead">Нажмите на начинку, и торт покажет её в разрезе.</p>
    <div class="fills" id="fills"></div>
-   <p class="fill-desc" id="fillDesc"></p>
-  </div>
-  <svg class="cake" id="cake" viewBox="0 0 420 390" aria-label="Разрез торта">
-   <defs>
-    <pattern id="crumb" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="rgba(0,0,0,.18)"/><circle cx="10" cy="10" r=".9" fill="rgba(255,255,255,.18)"/><circle cx="11" cy="3" r=".7" fill="rgba(0,0,0,.12)"/></pattern>
-    <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
-    <clipPath id="body"><rect x="44" y="112" width="332" height="222" rx="10"/></clipPath>
-   </defs>
-   <ellipse cx="210" cy="360" rx="190" ry="16" fill="rgba(0,0,0,.28)"/>
-   <rect x="22" y="334" width="376" height="14" rx="7" fill="#d8d1c5"/>
-   <g clip-path="url(#body)">
-    <g id="layers">
-     <rect class="lay" x="44" y="282" width="332" height="52"/>
-     <rect class="lay" x="44" y="260" width="332" height="22"/>
-     <rect class="lay" x="44" y="208" width="332" height="52"/>
-     <rect class="lay" x="44" y="186" width="332" height="22"/>
-     <rect class="lay" x="44" y="134" width="332" height="52"/>
-     <rect class="lay" x="44" y="112" width="332" height="22"/>
-    </g>
-    <rect x="44" y="134" width="332" height="52" fill="url(#crumb)"/><rect x="44" y="208" width="332" height="52" fill="url(#crumb)"/><rect x="44" y="282" width="332" height="52" fill="url(#crumb)"/>
-    <rect x="44" y="112" width="332" height="222" fill="url(#shade)"/>
-   </g>
-   <rect x="36" y="104" width="10" height="232" rx="5" fill="#FAF8F4"/><rect x="374" y="104" width="10" height="232" rx="5" fill="#FAF8F4"/>
-   <path d="M36 112c0-18 10-24 30-24h288c20 0 30 6 30 24v6H36Z" fill="#FAF8F4"/>
-   <g fill="#FAF8F4"><circle cx="78" cy="88" r="16"/><circle cx="134" cy="84" r="18"/><circle cx="192" cy="86" r="16"/><circle cx="248" cy="84" r="18"/><circle cx="304" cy="86" r="16"/><circle cx="350" cy="90" r="13"/></g>
-   <g id="tops"><circle cx="134" cy="66" r="11"/><circle cx="248" cy="66" r="11"/><circle cx="192" cy="72" r="8"/><circle cx="304" cy="72" r="8"/><circle cx="78" cy="74" r="7"/></g>
-   <path d="M330 70c10-16 28-20 38-12-8 12-24 18-38 12Z" fill="#8fa287"/><path d="M330 70c12-6 24-9 36-11" stroke="#6f8467" stroke-width="1.2" fill="none"/>
-  </svg>
- </div>
-</section>
-
-<section class="sec" id="bento">
- <div class="wrap bento-grid">
-  <div class="box"><div class="lid"></div><div class="bcake" id="bcake"><div class="btext" id="btext">С днём рождения, котик!</div></div></div>
-  <div class="bento-form">
-   <span class="num">03 · Бенто с надписью</span>
-   <h2 style="margin-top:14px">Напишите, что сказать</h2>
-   <p class="lead" style="margin-top:16px">Маленький торт на 2–3 человек в коробочке. Надпись видна сразу, а Катя повторит её кремом.</p>
-   <label for="bIn">Надпись (до 40 символов)</label>
-   <input class="field" id="bIn" maxlength="40" value="С днём рождения, котик!">
-   <label>Цвет крема</label>
-   <div class="swatches" id="sw"></div>
-   <div style="display:flex;align-items:center;gap:20px;margin-top:30px;flex-wrap:wrap">
-    <button class="btn btn-main" id="bAdd">В корзину · 2 200 ₽</button><span class="note" style="margin:0">Начинку уточним в WhatsApp</span>
+   <div class="slice-row">
+    <p class="fill-desc" id="fillDesc"></p>
+    <svg class="cake" id="cake" viewBox="0 0 420 390" aria-label="Разрез торта">
+     <defs>
+      <pattern id="crumb" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="rgba(0,0,0,.18)"/><circle cx="10" cy="10" r=".9" fill="rgba(255,255,255,.18)"/><circle cx="11" cy="3" r=".7" fill="rgba(0,0,0,.12)"/></pattern>
+      <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".12" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+      <clipPath id="body"><rect x="44" y="112" width="332" height="222" rx="10"/></clipPath>
+     </defs>
+     <ellipse cx="210" cy="360" rx="190" ry="16" fill="rgba(0,0,0,.25)"/>
+     <rect x="22" y="334" width="376" height="14" rx="7" fill="#e9e2d8"/>
+     <g clip-path="url(#body)">
+      <g id="layers"><rect class="lay" x="44" y="282" width="332" height="52"/><rect class="lay" x="44" y="260" width="332" height="22"/><rect class="lay" x="44" y="208" width="332" height="52"/><rect class="lay" x="44" y="186" width="332" height="22"/><rect class="lay" x="44" y="134" width="332" height="52"/><rect class="lay" x="44" y="112" width="332" height="22"/></g>
+      <rect x="44" y="134" width="332" height="52" fill="url(#crumb)"/><rect x="44" y="208" width="332" height="52" fill="url(#crumb)"/><rect x="44" y="282" width="332" height="52" fill="url(#crumb)"/>
+      <rect x="44" y="112" width="332" height="222" fill="url(#shade)"/>
+     </g>
+     <rect x="36" y="104" width="10" height="232" rx="5" fill="#FFFAF8"/><rect x="374" y="104" width="10" height="232" rx="5" fill="#FFFAF8"/>
+     <path d="M36 112c0-18 10-24 30-24h288c20 0 30 6 30 24v6H36Z" fill="#FFFAF8"/>
+     <g fill="#FFFAF8"><circle cx="78" cy="88" r="16"/><circle cx="134" cy="84" r="18"/><circle cx="192" cy="86" r="16"/><circle cx="248" cy="84" r="18"/><circle cx="304" cy="86" r="16"/><circle cx="350" cy="90" r="13"/></g>
+     <g id="tops"><circle cx="134" cy="66" r="11"/><circle cx="248" cy="66" r="11"/><circle cx="192" cy="72" r="8"/><circle cx="304" cy="72" r="8"/><circle cx="78" cy="74" r="7"/></g>
+     <path d="M330 70c10-16 28-20 38-12-8 12-24 18-38 12Z" fill="#a9c2a0"/>
+    </svg>
    </div>
   </div>
- </div>
-</section>
-
-<section class="sec" id="works" style="padding-top:0">
- <div class="wrap">
-  <div class="reveal"><span class="num">04 · Работы</span><h2 style="margin-top:14px">Из последних заказов</h2></div>
-  <div class="works" id="worksGrid"></div>
- </div>
-</section>
-
-<section class="sec" style="background:var(--mint)">
- <div class="wrap">
-  <div class="rev-top reveal">
-   <div><span class="num">05 · Отзывы</span><h2 style="margin-top:14px">Что пишут после праздника</h2></div>
-   <a href="https://yandex.ru/maps/org/kot_muka/62671126500/reviews/" target="_blank" rel="noopener" style="text-decoration:none"><div class="score">4,5<small>оценка на Яндекс Картах →</small></div></a>
+  <div class="fcard">
+   <h2 class="h2">Бенто с вашей надписью</h2>
+   <p class="lead">Напишите текст, и он сразу появится на торте.</p>
+   <div class="bento-wrap">
+    <div class="bcake" id="bcake"><span id="btext">Ты как вино — с годами только лучше</span></div>
+    <div style="width:100%">
+     <input class="field" id="bIn" maxlength="40" value="Ты как вино — с годами только лучше" aria-label="Надпись на бенто">
+     <div class="sws" id="sw"></div>
+     <button class="btn" id="bAdd" style="width:100%">В корзину · 2 200 ₽</button>
+    </div>
+   </div>
   </div>
-  <div class="revs">
-   <div class="rev reveal"><q>Выполнение декора даже лучше, чем на референсах, ну а про вкус вообще молчу: нежно, не приторно-сладко, сочно!</q><div class="who"><span class="st">★★★★★</span><br>Наталья · начинка «Сникерс»</div></div>
-   <div class="rev reveal"><q>Катя создала мини-картину по двум реальным фотографиям их путешествия. Начинка шоколад-мята — это отвал башки просто.</q><div class="who"><span class="st">★★★★★</span><br>Регина · бенто для подруги</div></div>
-   <div class="rev reveal"><q>8 лет я обращаюсь только к ней. Годовщина, дембель, юбилей, свадьба, гендер-пати, а теперь первый праздник дочери.</q><div class="who"><span class="st">★★★★★</span><br>Инна · постоянная клиентка</div></div>
-  </div>
- </div>
-</section>
+ </section>
 
-<section class="sec">
- <div class="wrap">
-  <div class="reveal"><span class="num">06 · Как заказать</span><h2 style="margin-top:14px">Три шага до торта</h2></div>
+ <section class="sec">
+  <div class="sec-hd"><h2 class="h2">Отзывы</h2><a class="ya" href="https://yandex.ru/maps/org/kot_muka/62671126500/reviews/" target="_blank" rel="noopener"><b>4,5</b><span>Яндекс Карты<br><small style="color:var(--soft)">12 оценок →</small></span></a></div>
+  <div class="revs" id="revs"></div>
+ </section>
+
+ <section class="sec">
+  <div class="sec-hd"><h2 class="h2">Как заказать</h2></div>
   <div class="steps">
-   <div class="step reveal"><b>1</b><h3>Соберите корзину</h3><p>Выберите торт или бенто. Если есть своя идея, приложите её в комментарии или пришлите картинку в WhatsApp.</p></div>
-   <div class="step reveal"><b>2</b><h3>Обсудим детали</h3><p>Катя напишет вам, уточнит вес, начинку и декор и назовёт точную цену. Предоплата только после согласования.</p></div>
-   <div class="step reveal"><b>3</b><h3>Заберите</h3><p>Самовывоз в Люблино, рядом с 43-м кварталом Марьинского Парка. Доставку можно обсудить.</p></div>
+   <div class="step"><i>1</i><h3>Соберите корзину</h3><p>Выберите торт, начинку и вес. Свою идею или картинку можно приложить в комментарии.</p></div>
+   <div class="step"><i>2</i><h3>Катя свяжется с вами</h3><p>Заказ придёт ей в WhatsApp. Она уточнит детали и подтвердит дату.</p></div>
+   <div class="step"><i>3</i><h3>Заберите в Люблино</h3><p>Самовывоз с ул. Верхние Поля, 35к1. Доставку можно обсудить.</p></div>
   </div>
- </div>
-</section>
+ </section>
 
-<section class="sec" id="visit" style="padding-top:0">
- <div class="wrap visit">
-  <div>
-   <span class="num">07 · Самовывоз</span>
-   <h2 style="margin-top:14px">Заходите за тортом</h2>
-   <div class="contacts">
-    <div><span>Адрес</span>Москва, ул. Верхние Поля, 35к1</div>
-    <div><span>Телефон и WhatsApp</span><a href="tel:+79169339242" style="text-decoration:none">+7 916 933-92-42</a></div>
-    <div><span>Метро</span>Люблино, 980 м</div>
+ <section class="sec visit" id="visit">
+  <div class="fcard">
+   <h2 class="h2">Самовывоз</h2>
+   <div class="ct">
+    <div><svg class="ic"><use href="#i-pin"/></svg>Москва, ул. Верхние Поля, 35к1</div>
+    <div><svg class="ic"><use href="#i-phone"/></svg><a href="tel:+79169339242">+7 916 933-92-42</a></div>
+    <div><svg class="ic"><use href="#i-clock"/></svg>Метро Люблино, 980 м</div>
    </div>
-   <div class="hero-actions"><a class="btn btn-main" href="https://wa.me/79169339242" target="_blank" rel="noopener">Написать Кате</a><a class="btn btn-ghost" href="https://yandex.ru/maps/org/kot_muka/62671126500/" target="_blank" rel="noopener">Маршрут</a></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://wa.me/79169339242" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn light" href="https://yandex.ru/maps/org/kot_muka/62671126500/" target="_blank" rel="noopener">Маршрут</a></div>
   </div>
   <iframe loading="lazy" title="Кот Мука на карте" src="https://yandex.ru/map-widget/v1/?ll=37.756524%2C55.667543&z=16&pt=37.756524%2C55.667543%2Cpm2rdl"></iframe>
- </div>
-</section>
+ </section>
 </main>
 
-<footer><div class="wrap"><span>© Кот Мука, 2026 · Кондитер Екатерина</span><span>Сайт — <a href="https://блинк.site" target="_blank" rel="noopener">BLINK</a></span></div></footer>
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><div class="flogo"><span><img src="img/logo.png" alt=""></span><b>Кот Мука</b></div><p style="opacity:.8;max-width:22em">Бенто · Торты на праздник · Свадебные · Капкейки · Пряники</p></div>
+   <div><h4>ПОКУПАТЕЛЯМ</h4><a href="#top">Каталог</a><a href="#fun">Начинки и бенто</a><a href="#visit">Самовывоз</a></div>
+   <div><h4>КОНТАКТЫ</h4><a href="tel:+79169339242">+7 916 933-92-42</a><a href="https://wa.me/79169339242" target="_blank" rel="noopener">WhatsApp</a><p>Москва, ул. Верхние Поля, 35к1</p></div>
+  </div>
+  <div class="copy"><span>© 2026 Кот Мука · Кондитер Екатерина</span><a href="https://блинк.site" target="_blank" rel="noopener" style="margin:0">Сайт — BLINK</a></div>
+ </div>
+</footer>
 
-<div class="mbar"><a href="tel:+79169339242">Позвонить</a><a href="https://wa.me/79169339242" target="_blank" rel="noopener">WhatsApp</a><button class="go" id="mCart">Корзина · <span id="mcnt">0</span></button></div>
+<a class="fab" href="https://wa.me/79169339242" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg class="ic" style="width:28px;height:28px"><use href="#i-wa"/></svg></a>
+<button class="up" id="up" aria-label="Наверх"><svg class="ic"><use href="#i-up"/></svg></button>
 
-<div id="veil"></div>
-<aside id="drawer" aria-label="Корзина">
- <div class="dr-hd"><h3>Ваш заказ</h3><button class="dr-x" id="drX" aria-label="Закрыть">×</button></div>
- <div class="dr-body" id="drBody"></div>
- <div class="dr-ft" id="drFt"></div>
-</aside>
-<div id="lb"><button aria-label="Закрыть">×</button><img alt=""></div>
+<div class="veil" id="veil"></div>
+<aside class="drawer left" id="menu"><div class="dh"><h3>Меню</h3><button class="rb" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="db menu" id="menuBody"></div></aside>
+<aside class="drawer right" id="cart"><div class="dh"><h3 id="cartTitle">Корзина</h3><button class="rb" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="db" id="cb"></div><div class="df" id="cf"></div></aside>
+<div class="modal" id="modal"></div>
 <div id="toast"></div>
 
 <script>
 const PHONE='79169339242';
-const CATS=['Все','Бенто','Праздничные','Детские','Свадебные','Капкейки','Пряники'];
+const CATS=[['Все','logo'],['Бенто','bento-joke'],['Торты','raspberry'],['Детские','bunny'],['Свадебные','lace'],['Капкейки','cupcakes'],['Пряники','gingerbread']];
+const KG=[1.5,2,3];
 const P=[
- {id:'b1',c:'Бенто',n:'Бенто «Ты как вино»',d:'С годами только лучше. Надпись и рисунок по вашему тексту.',p:2200,img:'bento-joke'},
- {id:'b2',c:'Бенто',n:'Бенто с человечками',d:'Рисованный сюжет на крышке-торте, в фирменной коробочке.',p:2500,img:'bento-box'},
- {id:'b3',c:'Бенто',n:'Бенто 1 кг «Торт Хагрида»',d:'Тот самый, из первой книги. Хватает на 6–8 человек.',p:3600,img:'potter'},
- {id:'t1',c:'Праздничные',n:'Торт «Бант»',d:'Шёлковая глазурь и бант ручной лепки. Для тех, кто любит тишину в декоре.',img:'bow',l:'Хит'},
- {id:'t2',c:'Праздничные',n:'Малиновый',d:'Белый крем, свежая малина и веточки эвкалипта.',img:'raspberry'},
- {id:'t3',c:'Праздничные',n:'Ромашки',d:'Нежный торт с россыпью сахарных ромашек.',img:'daisy'},
- {id:'t4',c:'Праздничные',n:'Черника и сирень',d:'Подтёки глазури, свежие ягоды, лавандовый крем.',img:'lilac'},
- {id:'t5',c:'Праздничные',n:'Ягодный',d:'Шапка из клубники, черники и малины.',img:'berry'},
- {id:'t6',c:'Праздничные',n:'«Ведьмы не стареют»',d:'Торт с характером: надпись, пистолет из шоколада.',img:'witch'},
- {id:'k1',c:'Детские',n:'Зайка и бабочки',d:'Пастельный торт с фигуркой из мастики.',img:'bunny'},
- {id:'k2',c:'Детские',n:'Оленёнок',d:'Двухъярусный розовый торт со сказочными фигурками.',img:'deer'},
- {id:'k3',c:'Детские',n:'Майнкрафт',d:'Кубический торт с героями игры и именем именинника.',img:'minecraft'},
- {id:'k4',c:'Детские',n:'Мишка и звёзды',d:'Для первого дня рождения, с цифрой и звёздами.',img:'teddy'},
- {id:'w1',c:'Свадебные',n:'Кружево',d:'Сахарное кружево и цветы. Ярусы и вес по количеству гостей.',img:'lace'},
- {id:'w2',c:'Свадебные',n:'Ягодные ярусы',d:'Открытые ярусы с ягодами для летней свадьбы.',img:'naked'},
- {id:'c1',c:'Капкейки',n:'Капкейки с ягодами',d:'Набор из 6 или 12 штук. Ягоды по сезону.',img:'cupcakes',l:'Набор'},
- {id:'c2',c:'Капкейки',n:'Капкейки для девичника',d:'Шапочки из крема, ежевика, свежая клубника.',img:'cupcakes2'},
- {id:'g1',c:'Пряники',n:'Пряники с ручной росписью',d:'Поштучно или наборами, по вашему эскизу.',img:'gingerbread'},
+ {id:'b1',c:'Бенто',n:'Бенто «Ты как вино»',d:'Мини-торт на 2–3 человек в фирменной коробочке. Надпись и рисунок по вашему тексту.',p:2200,img:'bento-joke',b:'hit'},
+ {id:'b2',c:'Бенто',n:'Бенто с человечками',d:'Рисованный сюжет на крышке-торте. Можно повторить ваш мем или фото.',p:2500,img:'bento-box'},
+ {id:'b3',c:'Бенто',n:'Бенто 1 кг «Торт Хагрида»',d:'Тот самый, из первой книги. Хватит на 6–8 человек.',p:3600,img:'potter',b:'new'},
+ {id:'t1',c:'Торты',n:'Торт «Бант»',d:'Шёлковая глазурь и бант ручной лепки.',kg:3200,img:'bow',b:'hit'},
+ {id:'t2',c:'Торты',n:'Малиновый с эвкалиптом',d:'Белый крем, свежая малина, веточки эвкалипта.',kg:3000,img:'raspberry'},
+ {id:'t3',c:'Торты',n:'Ромашки',d:'Нежный торт с россыпью сахарных ромашек.',kg:3000,img:'daisy',b:'new'},
+ {id:'t4',c:'Торты',n:'Черника и сирень',d:'Подтёки глазури, свежие ягоды, лавандовый крем.',kg:3000,img:'lilac'},
+ {id:'t5',c:'Торты',n:'Ягодная шапка',d:'Клубника, черника и малина на белом креме.',kg:3000,img:'berry',b:'hit'},
+ {id:'t6',c:'Торты',n:'«Ведьмы не стареют»',d:'Торт с характером: надпись и пистолет из шоколада.',kg:3200,img:'witch'},
+ {id:'k1',c:'Детские',n:'Зайка и бабочки',d:'Пастельный торт с фигуркой из мастики.',kg:3200,img:'bunny',b:'hit'},
+ {id:'k2',c:'Детские',n:'Оленёнок',d:'Двухъярусный розовый торт со сказочными фигурками.',kg:3200,img:'deer'},
+ {id:'k3',c:'Детские',n:'Майнкрафт',d:'Кубический торт с героями игры и именем.',kg:3400,img:'minecraft'},
+ {id:'k4',c:'Детские',n:'Мишка и звёзды',d:'Для первого дня рождения, с цифрой и звёздами.',kg:3200,img:'teddy'},
+ {id:'w1',c:'Свадебные',n:'Кружевной',d:'Сахарное кружево и цветы. Ярусы по числу гостей.',kg:3200,img:'lace'},
+ {id:'w2',c:'Свадебные',n:'Ягодные ярусы',d:'Открытые ярусы с ягодами для летней свадьбы.',kg:3200,img:'naked',b:'new'},
+ {id:'c1',c:'Капкейки',n:'Капкейки с ягодами, 6 шт',d:'Шапочки из крема и ягоды по сезону.',p:2400,img:'cupcakes',b:'hit'},
+ {id:'c2',c:'Капкейки',n:'Капкейки для девичника, 12 шт',d:'Ежевика, клубника, сливочный крем.',p:4500,img:'cupcakes2'},
+ {id:'g1',c:'Пряники',n:'Пряник с ручной росписью',d:'Поштучно или набором, по вашему эскизу.',p:450,img:'gingerbread'},
 ];
 const FILLS=[
- {n:'Сникерс',d:'Шоколадный бисквит, солёная карамель, жареный арахис и сливочный крем с арахисовой пастой. Любимая начинка из отзывов.',c:['#4a2f25','#c98a3e','#4a2f25','#d9b48a','#4a2f25','#c98a3e'],t:'#b07a3a'},
- {n:'Малина — шоколад',d:'Влажный шоколадный бисквит, малиновое конфи с целыми ягодами и шоколадный ганаш.',c:['#3b2420','#b93a55','#3b2420','#6b3b2e','#3b2420','#b93a55'],t:'#c23b55'},
- {n:'Шоколад — мята',d:'Тёмный шоколад и прохладный мятный мусс. Из отзыва: «отвал башки просто».',c:['#2f211d','#a9cdb4','#2f211d','#e9efe4','#2f211d','#a9cdb4'],t:'#7fae8c'},
+ {n:'Сникерс',d:'Шоколадный бисквит, солёная карамель, арахис и сливочный крем. Любимая начинка из отзывов.',c:['#4a2f25','#c98a3e','#4a2f25','#d9b48a','#4a2f25','#c98a3e'],t:'#b07a3a'},
+ {n:'Малина — шоколад',d:'Влажный шоколадный бисквит, малиновое конфи с ягодами и ганаш.',c:['#3b2420','#c23b55','#3b2420','#6b3b2e','#3b2420','#c23b55'],t:'#c23b55'},
+ {n:'Шоколад — мята',d:'Тёмный шоколад и прохладный мятный мусс. «Отвал башки просто», из отзыва.',c:['#2f211d','#a9cdb4','#2f211d','#e9efe4','#2f211d','#a9cdb4'],t:'#7fae8c'},
  {n:'Молочная девочка',d:'Тонкие сгущёночные коржи, лёгкий сливочный крем и ягоды. Нежно, не приторно.',c:['#ecd9b4','#fbf6ec','#ecd9b4','#d44c62','#ecd9b4','#fbf6ec'],t:'#d44c62'},
 ];
-const WORKS=['potter','daisy','bunny','lilac','house','raspberry','cupcakes3','berry','pony','deer','roses','drip','stump','cut','lavender','pink'];
-const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
-const $=s=>document.querySelector(s);
-let cart=[];try{cart=JSON.parse(localStorage.getItem('km-cart')||'[]')}catch(e){}
-let mode='Самовывоз',sent=false;
+const REVS=[
+ ['Наталья','11 декабря 2025','Уже не первый раз заказываю, и каждый раз это восторг! Декор даже лучше, чем на референсах, а вкус нежный, не приторный, сочный. Сникерс — мой фаворит.'],
+ ['Регина А.','11 августа 2025','Катя создала мини-картину по двум реальным фото из путешествия подруги. Начинка шоколад-мята — это отвал башки просто.'],
+ ['Инна Ш.','11 июля 2025','8 лет обращаюсь только к ней: годовщина, юбилей, свадьба, гендер-пати, а теперь первый праздник дочери.'],
+ ['Anna V.','9 июля 2025','Несколько лет заказываю торты у Екатерины. Всегда оперативная связь и учёт всех пожеланий. Малина + шоколад — топ!'],
+ ['Юлия Ф.','24 июля 2025','Заказывала торт родителям на дачу. Полный восторг! Впервые попробовала «Молочную девочку», очень вкусно.'],
+ ['Алешина Ольга','7 августа 2025','Заказывали капкейки для девичника. Просто вкуснейшие! Будем заказывать ещё.'],
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const base=p=>p.p||p.kg*KG[0];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cart=load('km-cart',[]),fav=load('km-fav',[]);
+let st={cat:'Все',sort:'def',view:'grid',q:'',min:'',max:'',favOnly:false};
 
-/* ribbon */
-const rib=FILLS.map(f=>`<span>${f.n}</span><i>✦</i>`).join('')+['Бенто от 2 200 ₽','Ручная роспись','Самовывоз в Люблино','По вашей идее'].map(t=>`<span>${t}</span><i>✦</i>`).join('');
-$('#rib').innerHTML=rib+rib;
+/* categories */
+function renderCats(){$('#cats').innerHTML=CATS.map(([c,img])=>`<button class="cat ${st.cat==c&&!st.favOnly?'on':''}" data-c="${c}"><span class="ci"><img src="img/${img}.${img=='logo'?'png':'webp'}" alt="" ${img=='logo'?'style="object-fit:contain;padding:6px"':''}></span><b>${c}</b><small>${c=='Все'?P.length:P.filter(p=>p.c==c).length}</small></button>`).join('')}
+$('#cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;st.cat=b.dataset.c;st.favOnly=false;renderCats();renderGrid()};
+const SORTS=[['def','По умолчанию'],['hit','🔥 Хиты'],['new','Новинки'],['asc','Дешевле'],['desc','Дороже']];
+$('#sorts').innerHTML=SORTS.map(([k,t])=>`<button class="chip ${k=='def'?'on':''}" data-s="${k}">${t}</button>`).join('');
+$('#sorts').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.sort=b.dataset.s;$$('#sorts .chip').forEach(x=>x.classList.toggle('on',x==b));renderGrid()};
+$('.view').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.view=b.dataset.v;$$('.view .chip').forEach(x=>x.classList.toggle('on',x==b));renderGrid()};
+['pMin','pMax'].forEach(id=>$('#'+id).oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');st[id=='pMin'?'min':'max']=e.target.value;renderGrid()});
+$('#q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();renderGrid()};
 
-/* catalog */
-let cur='Все';
-function renderChips(){$('#chips').innerHTML=CATS.map(c=>`<button class="chip ${c==cur?'on':''}" data-c="${c}">${c}</button>`).join('')}
-function renderGrid(){
- $('#grid').innerHTML=P.filter(p=>cur=='Все'||p.c==cur).map(p=>`<article class="card">
-  <div class="ph"><img loading="lazy" src="img/${p.img}.webp" alt="${p.n}">${p.l?`<span class="lbl">${p.l}</span>`:''}</div>
-  <h3>${p.n}</h3><p>${p.d}</p>
-  <div class="row"><span class="price">${p.p?fmt(p.p):'<small>цена по эскизу</small>'}</span><button class="add" data-id="${p.id}" aria-label="В корзину">+</button></div></article>`).join('');
- observe();
+function list(){
+ let r=P.filter(p=>(st.favOnly?fav.includes(p.id):(st.cat=='Все'||p.c==st.cat))&&(!st.q||(p.n+p.d+p.c).toLowerCase().includes(st.q))&&(!st.min||base(p)>=+st.min)&&(!st.max||base(p)<=+st.max));
+ if(st.sort=='hit')r=r.filter(p=>p.b=='hit');if(st.sort=='new')r=r.filter(p=>p.b=='new');
+ if(st.sort=='asc')r.sort((a,b)=>base(a)-base(b));if(st.sort=='desc')r.sort((a,b)=>base(b)-base(a));
+ return r;
 }
-$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;renderChips();renderGrid()};
-$('#grid').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const p=P.find(x=>x.id==b.dataset.id);add({id:p.id,n:p.n,p:p.p||0,img:p.img});b.classList.add('ok');b.textContent='✓';setTimeout(()=>{b.classList.remove('ok');b.textContent='+'},1200)};
-renderChips();
+const inCart=id=>cart.filter(x=>x.pid==id).reduce((s,x)=>s+x.q,0);
+function cardHTML(p,i){const q=inCart(p.id);return `<article class="card" style="animation-delay:${Math.min(i,8)*40}ms" data-id="${p.id}">
+ <div class="ph" data-open>${p.b?`<span class="badge ${p.b}">${p.b=='hit'?'ХИТ':'НОВИНКА'}</span>`:''}<button class="heart ${fav.includes(p.id)?'on':''}" data-fav aria-label="В избранное"><svg class="ic"><use href="#i-heart"/></svg></button><img loading="lazy" src="img/${p.img}.webp" alt="${p.n}"></div>
+ <div class="cb"><h3 data-open>${p.n}</h3><div class="pr">${p.kg?`<small>от</small> ${fmt(p.kg*KG[0])}`:fmt(p.p)}</div>
+ ${q&&!p.kg?`<div class="stepper"><button data-dec>−</button>${q} в корзине<button data-inc>+</button></div>`:`<button class="buy" data-buy>${p.kg?'Выбрать':'В корзину'}</button>`}</div></article>`}
+function renderGrid(){
+ const r=list();$('#grid').className='grid'+(st.view=='list'?' list':'');
+ $('#count').textContent=r.length+' '+plural(r.length,['товар','товара','товаров']);
+ $('#grid').innerHTML=r.length?r.map(cardHTML).join(''):`<div class="empty-s"><img src="img/logo.png" alt="">${st.favOnly?'Сердечком отмечайте то, что понравилось':'Ничего не нашлось. Попробуйте другой запрос'}</div>`;
+}
+function plural(n,f){n=Math.abs(n)%100;const n1=n%10;return n>10&&n<20?f[2]:n1>1&&n1<5?f[1]:n1==1?f[0]:f[2]}
+$('#grid').onclick=e=>{
+ const card=e.target.closest('.card');if(!card)return;const p=P.find(x=>x.id==card.dataset.id);
+ if(e.target.closest('[data-fav]')){toggleFav(p.id,e.target.closest('[data-fav]'));return}
+ if(e.target.closest('[data-buy]')){p.kg?openModal(p):addItem(p,{},card.querySelector('img'));return}
+ if(e.target.closest('[data-inc]')){addItem(p,{},card.querySelector('img'));return}
+ if(e.target.closest('[data-dec]')){const it=cart.find(x=>x.pid==p.id);it.q--;if(!it.q)cart=cart.filter(x=>x!==it);saveCart();return}
+ if(e.target.closest('[data-open]'))openModal(p);
+};
+function toggleFav(id,btn){fav=fav.includes(id)?fav.filter(x=>x!=id):[...fav,id];store('km-fav',fav);if(btn){btn.classList.toggle('on');btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop')}badges();if(st.favOnly)renderGrid()}
 
-/* slice */
+/* modal */
+let mSel={};
+function openModal(p){
+ mSel={kg:KG[0],f:FILLS[0].n,txt:''};
+ const price=()=>p.kg?p.kg*mSel.kg:p.p;
+ const m=$('#modal');
+ m.innerHTML=`<div class="mi"><img src="img/${p.img}.webp" alt="${p.n}"><button class="rb x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+ <div class="mc"><span style="color:var(--soft);font-weight:700;font-size:14px">${p.c}</span><h3>${p.n}</h3><p style="color:var(--soft);margin-bottom:6px">${p.d}</p>
+ ${p.kg?`<span class="lbl">Вес</span><div class="opts" data-g="kg">${KG.map(k=>`<button class="opt ${k==mSel.kg?'on':''}" data-v="${k}">${String(k).replace('.',',')} кг · ${Math.round(k*5)}–${Math.round(k*6)} чел.</button>`).join('')}</div>`:''}
+ ${p.c!='Пряники'?`<span class="lbl">Начинка</span><div class="opts" data-g="f">${FILLS.map(f=>`<button class="opt ${f.n==mSel.f?'on':''}" data-v="${f.n}">${f.n}</button>`).join('')}</div>`:''}
+ <span class="lbl">Надпись или пожелание</span><input class="field" id="mTxt" maxlength="80" placeholder="Например: «С днём рождения, Маша!»">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px"><span class="pr" id="mPr" style="font-size:28px">${fmt(price())}</span><button class="btn" id="mAdd" style="flex:1;max-width:240px">В корзину</button></div>
+ ${p.kg?'<p class="note" style="text-align:left">Цена за выбранный вес. Сложный декор Катя посчитает отдельно</p>':''}</div>`;
+ m.onclick=e=>{const o=e.target.closest('.opt');if(o){const g=o.parentElement.dataset.g;mSel[g]=g=='kg'?+o.dataset.v:o.dataset.v;$$(`#modal [data-g="${g}"] .opt`).forEach(x=>x.classList.toggle('on',x==o));$('#mPr').textContent=fmt(price())}
+  if(e.target.closest('#mAdd')){mSel.txt=$('#mTxt').value.trim();addItem(p,{...mSel},m.querySelector('img'));closeAll()}
+  if(e.target.closest('[data-close]'))closeAll()};
+ open(m);
+}
+
+/* fillings */
 let fi=0;
 function renderFill(){
- $('#fills').innerHTML=FILLS.map((f,i)=>`<button class="fill ${i==fi?'on':''}" data-i="${i}">${f.n}<span class="dot"></span></button>`).join('');
- const f=FILLS[fi];[...document.querySelectorAll('#layers rect')].forEach((r,i)=>r.setAttribute('fill',f.c[5-i]));
- document.querySelectorAll('#tops circle').forEach(c=>c.setAttribute('fill',f.t));
- $('#fillDesc').textContent=f.d;
- const k=$('#cake');k.classList.remove('bump');void k.offsetWidth;k.classList.add('bump');
+ $('#fills').innerHTML=FILLS.map((f,i)=>`<button class="fill ${i==fi?'on':''}" data-i="${i}">${f.n}</button>`).join('');
+ const f=FILLS[fi];$$('#layers rect').forEach((r,i)=>r.setAttribute('fill',f.c[5-i]));$$('#tops circle').forEach(c=>c.setAttribute('fill',f.t));
+ $('#fillDesc').textContent=f.d;const k=$('#cake');k.classList.remove('bump');void k.offsetWidth;k.classList.add('bump');
 }
 $('#fills').onclick=e=>{const b=e.target.closest('.fill');if(!b)return;fi=+b.dataset.i;renderFill()};
 renderFill();
 
 /* bento */
-const SW=[['Ваниль','#fbf6ec','#3B4740'],['Мята','#cfe0cf','#3B4740'],['Малина','#e9a7b4','#5b1f2c'],['Шоколад','#6b4a3a','#fbf6ec'],['Лаванда','#cdbfe0','#3b2f55']];
+const SW=[['Ваниль','#fbf6ec','#7d1f43'],['Розовый','#f3c6cf','#7d1f43'],['Мята','#cfe0cf','#344638'],['Шоколад','#6b4a3a','#fbf6ec'],['Лаванда','#d6cbe8','#3b2f55']];
 let sw=0;
-function renderSw(){$('#sw').innerHTML=SW.map((s,i)=>`<button class="sw ${i==sw?'on':''}" data-i="${i}" title="${s[0]}" style="background:${s[1]}"></button>`).join('');$('#bcake').style.background=SW[sw][1];$('#btext').style.color=SW[sw][2]}
+function renderSw(){$('#sw').innerHTML=SW.map((s,i)=>`<button class="sw ${i==sw?'on':''}" data-i="${i}" title="${s[0]}" aria-label="${s[0]}" style="background:${s[1]}"></button>`).join('');$('#bcake').style.background=SW[sw][1];$('#btext').style.color=SW[sw][2]}
 $('#sw').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;sw=+b.dataset.i;renderSw()};
 $('#bIn').oninput=e=>$('#btext').textContent=e.target.value||'…';
-$('#bAdd').onclick=()=>{const t=$('#bIn').value.trim()||'без надписи';add({id:'bento-'+Date.now(),n:'Бенто с надписью',o:`«${t}», крем: ${SW[sw][0].toLowerCase()}`,p:2200,img:'bento-joke'})};
+$('#bAdd').onclick=()=>addItem(P[0],{txt:$('#bIn').value.trim(),cream:SW[sw][0]},$('#bcake'));
 renderSw();
 
-/* works + lightbox */
-$('#worksGrid').innerHTML=WORKS.map(w=>`<button data-s="img/${w}.webp"><img loading="lazy" src="img/${w}.webp" alt="Торт Кот Мука"></button>`).join('');
-$('#worksGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#lb img').src=b.dataset.s;$('#lb').classList.add('on')};
-$('#lb').onclick=()=>$('#lb').classList.remove('on');
+/* reviews */
+$('#revs').innerHTML=REVS.map(r=>`<div class="rev"><span class="st">★★★★★</span><p>${r[2]}</p><b>${r[0]}</b><small>${r[1]} · Яндекс Карты</small></div>`).join('');
 
 /* cart */
-function save(){try{localStorage.setItem('km-cart',JSON.stringify(cart))}catch(e){}}
-function add(it){const ex=cart.find(x=>x.id==it.id);ex?ex.q++:cart.push({...it,q:1});save();renderCart();
- const cb=$('#cartBtn');cb.classList.add('peek');setTimeout(()=>cb.classList.remove('peek'),1300);toast('Добавлено: '+it.n)}
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1800)}
-function total(){return cart.reduce((s,x)=>s+x.p*x.q,0)}
-function renderCart(){
- const n=cart.reduce((s,x)=>s+x.q,0);$('#cnt').textContent=n;$('#mcnt').textContent=n;
- if(sent){$('#drBody').innerHTML=`<div class="done"><img src="img/logo.png" alt=""><h3 style="font-size:28px;margin-bottom:10px">Заказ у Кати</h3><p class="lead" style="margin:0 auto">Отправьте сообщение в WhatsApp, и Катя ответит, чтобы уточнить детали и цену.</p></div>`;$('#drFt').innerHTML=`<button class="btn btn-ghost" id="again" style="width:100%;justify-content:center">Вернуться к витрине</button>`;return}
- if(!cart.length){$('#drBody').innerHTML=`<div class="empty"><img src="img/logo.png" alt=""><p>Кот заглянул в корзину — пока пусто.</p></div>`;$('#drFt').innerHTML=`<a class="btn btn-ghost" href="#catalog" id="toCat" style="width:100%;justify-content:center">В каталог</a>`;return}
- const hasCustom=cart.some(x=>!x.p);
- $('#drBody').innerHTML=cart.map(x=>`<div class="item"><img src="img/${x.img}.webp" alt=""><div><h4>${x.n}</h4><small>${x.o?x.o+' · ':''}${x.p?fmt(x.p):'цена по эскизу'}</small></div><div class="qty"><button data-d="-1" data-id="${x.id}">−</button>${x.q}<button data-d="1" data-id="${x.id}">+</button></div></div>`).join('')+
- `<div class="dr-form"><label for="fN">Ваше имя</label><input class="field" id="fN" autocomplete="name">
- <label for="fP">Телефон</label><input class="field" id="fP" type="tel" autocomplete="tel" placeholder="+7">
- <label for="fD">К какой дате</label><input class="field" id="fD" type="date">
- <label>Получение</label><div class="seg" id="seg"><button class="${mode=='Самовывоз'?'on':''}">Самовывоз</button><button class="${mode=='Доставка'?'on':''}">Доставка</button></div>
- <label for="fC">Пожелания: начинка, надпись, идея</label><textarea class="field" id="fC" rows="3"></textarea></div>`;
- $('#drFt').innerHTML=`<div class="total"><span>Итого${hasCustom?' от':''}</span><b>${fmt(total())}</b></div>${hasCustom?'<p class="note" style="margin:-8px 0 12px">Цену тортов по эскизу Катя назовёт после обсуждения</p>':''}<button class="btn btn-main" id="send">Отправить заказ в WhatsApp</button><p class="note">Без предоплаты на сайте · Катя подтвердит заказ лично</p>`;
+let mode='Самовывоз',sent=false;
+function keyOf(p,o){return p.id+'|'+(o.kg||'')+'|'+(o.f||'')+'|'+(o.txt||'')+'|'+(o.cream||'')}
+function addItem(p,o,fromEl){
+ const k=keyOf(p,o);const ex=cart.find(x=>x.k==k);
+ ex?ex.q++:cart.push({k,pid:p.id,n:p.n,img:p.img,price:p.kg?p.kg*o.kg:p.p,o,q:1});
+ sent=false;saveCart();fly(fromEl);toast(p.n);
 }
-$('#drBody').onclick=e=>{const b=e.target.closest('[data-d]');if(b){const x=cart.find(i=>i.id==b.dataset.id);x.q+=+b.dataset.d;if(x.q<1)cart=cart.filter(i=>i!==x);save();keepForm(renderCart)}
- const s=e.target.closest('#seg button');if(s){mode=s.textContent;keepForm(renderCart)}};
+function saveCart(){store('km-cart',cart);badges();renderGrid();renderCart()}
+function badges(){const n=cart.reduce((s,x)=>s+x.q,0);$('#cartN').textContent=n;$('#cartN').classList.toggle('on',n>0);$('#favN').textContent=fav.length;$('#favN').classList.toggle('on',fav.length>0)}
+function fly(el){
+ const cb=$('#cartBtn');
+ if(el&&el.getBoundingClientRect&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const a=el.getBoundingClientRect(),b=cb.getBoundingClientRect();const src=el.tagName=='IMG'?el.src:'img/logo.png';
+  const f=document.createElement('img');f.src=src;f.className='fly';const s=Math.min(a.width,a.height,140);
+  Object.assign(f.style,{left:a.left+a.width/2-s/2+'px',top:a.top+a.height/2-s/2+'px',width:s+'px',height:s+'px'});document.body.appendChild(f);
+  requestAnimationFrame(()=>{f.style.transform=`translate(${b.left+b.width/2-(a.left+a.width/2)}px,${b.top+b.height/2-(a.top+a.height/2)}px) scale(.15)`;f.style.opacity='.4'});
+  setTimeout(()=>f.remove(),720);
+ }
+ setTimeout(()=>{cb.classList.add('peek');setTimeout(()=>cb.classList.remove('peek'),1100)},500);
+}
+function toast(n){const t=$('#toast');t.innerHTML=`<img src="img/logo.png" alt="">Добавлено: ${n}`;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+const total=()=>cart.reduce((s,x)=>s+x.price*x.q,0);
+const optTxt=o=>[o.kg&&String(o.kg).replace('.',',')+' кг',o.f,o.cream&&'крем: '+o.cream.toLowerCase(),o.txt&&'«'+o.txt+'»'].filter(Boolean).join(' · ');
+function renderCart(){
+ if(sent){$('#cb').innerHTML=`<div class="empty"><img src="img/logo.png" alt=""><h3 class="h2" style="margin-bottom:8px">Заказ отправлен!</h3><p>Катя получит его в WhatsApp и напишет вам, чтобы уточнить детали.</p></div>`;$('#cf').innerHTML=`<button class="btn" style="width:100%" data-close>Вернуться в каталог</button>`;return}
+ if(!cart.length){$('#cb').innerHTML=`<div class="empty"><img src="img/logo.png" alt=""><b style="color:var(--ink);font-size:18px">Корзина пуста</b><p>Кот заглянул — пока ничего нет</p></div>`;$('#cf').innerHTML=`<button class="btn" style="width:100%" data-close>В каталог</button>`;return}
+ $('#cb').innerHTML=cart.map((x,i)=>`<div class="item"><img src="img/${x.img}.webp" alt=""><div><h4>${x.n}</h4><small>${optTxt(x.o)}</small><span class="pr">${fmt(x.price*x.q)}</span></div><div class="mini"><button data-i="${i}" data-d="1">+</button>${x.q}<button data-i="${i}" data-d="-1">−</button></div></div>`).join('')+
+ `<span class="lbl">Ваше имя</span><input class="field" id="fN" autocomplete="name">
+  <span class="lbl">Телефон</span><input class="field" id="fP" type="tel" autocomplete="tel" placeholder="+7">
+  <span class="lbl">К какой дате</span><input class="field" id="fD" type="date">
+  <span class="lbl">Получение</span><div class="seg" id="seg">${['Самовывоз','Доставка'].map(m=>`<button class="${m==mode?'on':''}">${m}</button>`).join('')}</div>
+  <span class="lbl">Комментарий</span><textarea class="field" id="fC" rows="3" placeholder="Идея, пожелания по декору"></textarea>`;
+ $('#cf').innerHTML=`<div class="tot"><span>Итого</span><span class="pr">${fmt(total())}</span></div><button class="btn" id="send" style="width:100%">Оформить заказ в WhatsApp</button><p class="note">Без предоплаты на сайте · Катя подтвердит заказ лично</p>`;
+}
 function keepForm(fn){const v={};['fN','fP','fD','fC'].forEach(k=>{const el=$('#'+k);if(el)v[k]=el.value});fn();Object.entries(v).forEach(([k,val])=>{const el=$('#'+k);if(el)el.value=val})}
-$('#drFt').onclick=e=>{
- if(e.target.id=='toCat'||e.target.id=='again'){sent=false;closeCart();renderCart();if(e.target.id=='again')location.hash='catalog';return}
+$('#cb').onclick=e=>{const b=e.target.closest('[data-d]');if(b){const x=cart[+b.dataset.i];x.q+=+b.dataset.d;if(x.q<1)cart.splice(+b.dataset.i,1);keepForm(saveCart)}
+ const s=e.target.closest('#seg button');if(s){mode=s.textContent;keepForm(renderCart)}};
+$('#cf').onclick=e=>{
+ if(e.target.closest('[data-close]')){sent=false;renderCart();closeAll();return}
  if(e.target.id!='send')return;
  const nm=$('#fN').value.trim(),ph=$('#fP').value.trim();
- if(!nm||ph.replace(/\D/g,'').length<10){toast('Укажите имя и телефон');(!nm?$('#fN'):$('#fP')).focus();return}
- const lines=['Здравствуйте! Заказ с сайта Кот Мука 🐱','',...cart.map(x=>`• ${x.n}${x.o?' ('+x.o+')':''} × ${x.q}${x.p?' — '+fmt(x.p*x.q):''}`),'',`Итого: ${cart.some(x=>!x.p)?'от ':''}${fmt(total())}`,`Имя: ${nm}`,`Телефон: ${ph}`];
- if($('#fD').value)lines.push('Дата: '+new Date($('#fD').value).toLocaleDateString('ru-RU'));
- lines.push('Получение: '+mode);if($('#fC').value.trim())lines.push('Пожелания: '+$('#fC').value.trim());
- const wa='https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\n'));if(!window.open(wa,'_blank'))location.href=wa;
- cart=[];save();sent=true;renderCart();
+ if(!nm||ph.replace(/\D/g,'').length<10){toast2('Укажите имя и телефон');(!nm?$('#fN'):$('#fP')).focus();return}
+ const L=['Здравствуйте! Заказ с сайта Кот Мука 🐱','',...cart.map(x=>`• ${x.n}${optTxt(x.o)?' ('+optTxt(x.o)+')':''} × ${x.q} — ${fmt(x.price*x.q)}`),'','Итого: '+fmt(total()),'Имя: '+nm,'Телефон: '+ph];
+ if($('#fD').value)L.push('Дата: '+new Date($('#fD').value).toLocaleDateString('ru-RU'));
+ L.push('Получение: '+mode);if($('#fC').value.trim())L.push('Комментарий: '+$('#fC').value.trim());
+ const wa='https://wa.me/'+PHONE+'?text='+encodeURIComponent(L.join('\n'));
+ if(!window.open(wa,'_blank'))location.href=wa;
+ cart=[];sent=true;store('km-cart',cart);badges();renderGrid();renderCart();
 };
-function openCart(){document.body.classList.add('cart-open')}
-function closeCart(){document.body.classList.remove('cart-open')}
-$('#cartBtn').onclick=openCart;$('#mCart').onclick=openCart;$('#drX').onclick=closeCart;$('#veil').onclick=closeCart;
-document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeCart();$('#lb').classList.remove('on')}});
-renderCart();
+function toast2(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1800)}
 
-/* header + reveal */
-const hd=$('#hd');const onS=()=>hd.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
-let io;function observe(){io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el))}
-renderGrid();
-addEventListener('load',()=>setTimeout(()=>document.body.classList.add('ready'),350));
-setTimeout(()=>document.body.classList.add('ready'),2500);
+/* menu */
+$('#menuBody').innerHTML=CATS.map(([c])=>`<a href="#top" data-cat="${c}">${c}<small>${c=='Все'?P.length:P.filter(p=>p.c==c).length}</small></a>`).join('')+`<a href="#fun" data-go>Начинки и бенто<small>→</small></a><a href="#visit" data-go>Самовывоз и контакты<small>→</small></a><a href="tel:+79169339242">+7 916 933-92-42<small>☎</small></a>`;
+$('#menuBody').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.cat){st.cat=a.dataset.cat;st.favOnly=false;renderCats();renderGrid();setTimeout(()=>$('#cats').scrollIntoView({behavior:'smooth'}),50)}closeAll()};
+
+/* overlays */
+function open(el){closeAll(true);el.classList.add('on');$('#veil').classList.add('on');document.body.style.overflow='hidden'}
+function closeAll(keep){$$('.drawer.on,.modal.on').forEach(x=>x.classList.remove('on'));if(!keep){$('#veil').classList.remove('on');document.body.style.overflow=''}}
+$('#menuBtn').onclick=()=>open($('#menu'));
+$('#cartBtn').onclick=()=>{renderCart();open($('#cart'))};
+$('#favBtn').onclick=()=>{st.favOnly=!st.favOnly;renderCats();renderGrid();$('#cats').scrollIntoView({behavior:'smooth'});if(st.favOnly&&!fav.length)toast2('Отмечайте сердечком то, что понравилось')};
+$('#veil').onclick=()=>closeAll();
+document.addEventListener('click',e=>{if(e.target.closest('.drawer [data-close]'))closeAll()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeAll()});
+const up=$('#up');addEventListener('scroll',()=>up.classList.toggle('on',scrollY>900),{passive:true});up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+renderCats();renderGrid();badges();renderCart();
 </script>
 </body>
 </html>
